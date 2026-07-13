@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  @apply bg-slate-900/60 backdrop-blur-md border border-slate-800/80 shadow-2xl shadow-black/20;
+}
+
+.glass-card-interactive {
+  @apply glass-card transition-all duration-300 hover:border-cyan-500/30 hover:shadow-cyan-950/10 hover:shadow-xl hover:-translate-y-[2px];
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full hover:bg-slate-700;
+}
+
+/* Breath Wave Animation */
+@keyframes breathing-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(6, 182, 212, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.8));
+  }
+}
+
+.pulse-glow-cyan {
+  animation: breathing-glow 3s ease-in-out infinite;
+}
+
+@keyframes fall-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(239, 68, 68, 0.9));
+  }
+}
+
+.pulse-glow-red {
+  animation: fall-glow 1.5s ease-in-out infinite;
+}
